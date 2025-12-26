@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptography</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <header>
+            <h1>> CRYPTOGRAPHY_</h1>
+            <p class="blink">by Anaellx</p>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="alerts">
+            {% for message in messages %}
+            <div class="alert">> AVISO: {{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <main>
+            <div class="panel">
+                <h2>// CRIPTOGRAFAR ARQUIVO</h2>
+                <form action="/encrypt" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="enc-file">> SELECIONAR ARQUIVO:</label>
+                        <input type="file" name="file" id="enc-file" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="enc-pass">> DEFINIR SENHA:</label>
+                        <input type="password" name="password" id="enc-pass" required placeholder="********">
+                    </div>
+                    <button type="submit">[ INICIAR CRIPTOGRAFIA ]</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>// DESCRIPTOGRAFAR ARQUIVO</h2>
+                <form action="/decrypt" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="dec-file">> SELECIONAR ARQUIVO CRIPTOGRAFADO:</label>
+                        <input type="file" name="file" id="dec-file" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dec-pass">> INSERIR SENHA:</label>
+                        <input type="password" name="password" id="dec-pass" required placeholder="********">
+                    </div>
+                    <button type="submit">[ INICIAR DESCRIPTOGRAFIA ]</button>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <div class="social">
+                <a href="https://www.linkedin.com/in/anael-de-carvalho-anaellx-3891a7390/" target="_blank">Linkedin</a>
+                <a href="https://github.com/anaelx77" target="_blank">GitHub</a>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
