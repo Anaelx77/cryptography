@@ -3,6 +3,9 @@
 Aplicação web simples (Flask) para criptografar e descriptografar arquivos localmente usando `PBKDF2-HMAC(SHA256)` para derivação de chave e `Fernet` para criptografia simétrica. Interface em português e compatível com Windows, macOS e Linux.
 
 ![Screenshot da aplicação](templates/screenshot.png)
+## 🌐 Visualização Online
+
+🚀 [Visualizar o site](https://cryptography-black-seven.vercel.app/)
 
 ## Funcionalidades
 - Criptografar qualquer arquivo com uma senha.
